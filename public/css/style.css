@@ -9039,6 +9039,44 @@ body.vault-page.daylight-studio .thread-product-pill {
   font-weight: 600;
 }
 
+/* One-click side-by-side comparison link to Legacy v6.0 (/legacy/) */
+body.vault-page.daylight-studio .auth-brand-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+body.vault-page.daylight-studio .compare-legacy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 9px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+body.vault-page.daylight-studio .compare-legacy-link:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
+  transform: translateY(-1px);
+}
+
+body.vault-page.daylight-studio .compare-legacy-link.header-legacy-btn {
+  margin-left: 0;
+  min-height: 44px;
+  padding: 0 0.7rem;
+}
+
 body.vault-page.daylight-studio .thread-snippet {
   color: #475569;
 }

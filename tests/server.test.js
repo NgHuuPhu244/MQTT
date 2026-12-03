@@ -1102,6 +1102,22 @@ describe('Closed-Company 3-Role RBAC Tests (Employee / Manager / Director)', () 
       try { dirWs.ws.close(); } catch {}
     }
   });
+
+  it('should serve side-by-side legacy v6.0 snapshot at /legacy/ with clean 302 redirect from /legacy', async () => {
+    const redir = await makeRequest(`${baseUrl}/legacy`, { method: 'GET' });
+    assert.strictEqual(redir.statusCode, 302);
+    assert.strictEqual(redir.headers.location, '/legacy/');
+
+    const legacyPage = await makeRequest(`${baseUrl}/legacy/`, { method: 'GET' });
+    assert.strictEqual(legacyPage.statusCode, 200);
+    assert.ok(legacyPage.body.includes('[BẢN CŨ]'));
+    assert.ok(legacyPage.body.includes('legacy-compare-ribbon'));
+
+    const legacyCss = await makeRequest(`${baseUrl}/legacy/css/style.css`, { method: 'GET' });
+    assert.strictEqual(legacyCss.statusCode, 200);
+    const legacyJs = await makeRequest(`${baseUrl}/legacy/js/vault.js`, { method: 'GET' });
+    assert.strictEqual(legacyJs.statusCode, 200);
+  });
 });
 
 /**

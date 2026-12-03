@@ -1353,7 +1353,15 @@ function applySecurityHeaders(res, req = null) {
  */
 function serveStaticFile(reqPath, res) {
   let cleanPath = reqPath.split('?')[0];
-  if (
+  if (cleanPath === '/legacy' || cleanPath === '/old') {
+    applySecurityHeaders(res);
+    res.writeHead(302, { Location: '/legacy/' });
+    res.end();
+    return;
+  }
+  if (cleanPath === '/legacy/' || cleanPath === '/old/') {
+    cleanPath = '/legacy/index.html';
+  } else if (
     cleanPath === '/' ||
     cleanPath === '' ||
     cleanPath === '/vault' ||
