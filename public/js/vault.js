@@ -2213,7 +2213,7 @@ function renderMessengerThreads() {
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div style="padding: 1.5rem 1rem; text-align: center; color: #94a3b8; font-size: 0.8rem;">Không tìm thấy cuộc trò chuyện nào</div>`;
+    container.innerHTML = `<div class="empty-thread-hint">Không tìm thấy cuộc trò chuyện nào</div>`;
     return;
   }
 
@@ -2221,7 +2221,7 @@ function renderMessengerThreads() {
     const isActive = t.id === activeThreadId;
     const initial = (t.avatarText || t.peerAlias || 'M').charAt(0).toUpperCase();
     const unreadHtml = t.unreadCount > 0 ? `<span class="thread-unread-pill">${t.unreadCount}</span>` : '';
-    const dealBadge = t.dealId ? `<span style="color: #34d399; font-size: 0.65rem; font-family: var(--font-mono); margin-left: 4px;">[${t.dealId}]</span>` : '';
+    const dealBadge = t.dealId ? `<span class="deal-id-inline">[${escapeHtml(t.dealId)}]</span>` : '';
 
     let statusPillHtml = '';
     if (t.status === 'pending_create') {
@@ -3300,9 +3300,9 @@ function renderChatMessages() {
   const msgs = thread ? thread.messages : inMemoryChatMessages;
 
   if (!msgs || msgs.length === 0) {
-    container.innerHTML = `<div style="margin: auto; text-align: center; color: #94a3b8; font-size: 0.84rem; padding: 2rem;">
-      <span style="font-size: 1.8rem; display: block; margin-bottom: 0.5rem;">🔒</span>
-      Chưa có tin nhắn trong cuộc trò chuyện này.<br>Gõ tin nhắn bên dưới để bắt đầu đàm thoại bảo mật!
+    container.innerHTML = `<div class="chat-empty-state">
+      <span class="chat-empty-icon" aria-hidden="true">💬</span>
+      Chưa có tin nhắn trong cuộc trò chuyện này.<br>Gõ tin nhắn bên dưới để bắt đầu trao đổi nội bộ.
     </div>`;
     return;
   }
@@ -3374,7 +3374,7 @@ function renderChatMessages() {
     return `
       <div class="chat-msg ${isSelf ? 'buyer' : 'merchant'} ${msg.deleteStatus === 'pending_delete' ? 'is-pending-delete' : ''}">
         <div class="msg-bubble">
-          <div class="msg-author-tag" ${isSelf ? 'style="color: #a7f3d0;"' : ''}>${escapeHtml(displayAuthor)}</div>
+          <div class="msg-author-tag">${escapeHtml(displayAuthor)}</div>
           ${pendingBannerHtml}
           <div class="msg-text">${formattedText}</div>
           ${attachmentHtml}
@@ -4337,7 +4337,7 @@ function renderMyListings() {
         </div>
 
         <div class="my-listing-meta-row">
-          <span>Ước lượng: <strong style="color: #38bdf8;">${formatPriceNum(workloadVal)} ${escapeHtml(currency)}</strong></span>
+          <span>Ước lượng: <strong class="my-listing-workload-val">${formatPriceNum(workloadVal)} ${escapeHtml(currency)}</strong></span>
           <span class="project-priority-pill ${prioClass}">${escapeHtml(item.securityLevel || 'Ưu tiên Trung bình')}</span>
           ${item.dueDate ? `<span class="project-due-pill">${SVG_ICONS.clock} ${escapeHtml(item.dueDate)}</span>` : ''}
         </div>
